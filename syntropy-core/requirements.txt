@@ -1,0 +1,14 @@
+fastapi>=0.109.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9
+aiofiles>=23.2.1
+sqlmodel>=0.0.14
+psycopg2-binary>=2.9.9
+alembic>=1.13.1
+celery>=5.3.6
+redis>=5.0.1
+google-genai>=0.8.0
+instructor>=1.0.0
+pydantic>=2.6.0
+docling>=2.0.0
+python-dotenv>=1.0.1

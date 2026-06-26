@@ -1,0 +1,33 @@
+INVOICE
+
+From:
+  Acme Software Solutions Pvt. Ltd.
+  42 Tech Park, Bangalore - 560001
+  GSTIN: 29AABCA1234A1Z5
+  Email: billing@acmesoftware.in
+
+To:
+  Syntropy Technologies
+  18 Innovation Hub, Mumbai - 400051
+  GSTIN: 27AACST5678B1Z3
+
+Invoice Number : INV-2024-00892
+Invoice Date   : March 10, 2024
+Due Date       : March 25, 2024
+
+------------------------------------------------------------
+ # | Description                        | Qty |  Rate  | Amount
+------------------------------------------------------------
+ 1 | Cloud API Integration Services     |   1 | 85,000 | 85,000
+ 2 | Annual Support & Maintenance       |   1 | 30,000 | 30,000
+ 3 | Custom Dashboard Development       |   2 | 22,500 | 45,000
+------------------------------------------------------------
+                                   Subtotal : INR 1,60,000
+                                    GST 18% : INR   28,800
+                               TOTAL AMOUNT : INR 1,88,800
+------------------------------------------------------------
+
+Payment Terms: Net 15 days
+Bank: HDFC Bank | A/C: 50200012345678 | IFSC: HDFC0001234
+
+Thank you for your business!

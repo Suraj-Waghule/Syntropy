@@ -1,0 +1,52 @@
+Development workflow
+
+   # Start FastAPI + backing services
+   docker compose up -d postgres redis api worker
+
+   # Run UI dev server with HMR (proxies API calls to :8080)
+   cd ui && npm run dev   # → http://localhost:5173
+
+   # Build for production (outputs to static/ for FastAPI to serve)
+   cd ui && npm run build  # → http://localhost:8080
+
+  In Docker
+
+   # Build UI first (one-shot container)
+   docker compose --profile build run --rm ui-build
+
+   # Then start everything
+   docker compose up -d
+  Useful commands while running
+
+   # Live logs from all services
+   podman-compose logs -f
+
+   # Just the worker (to watch AI processing)
+   podman-compose logs -f worker
+
+   # Container status
+   podman-compose ps
+
+   # Stop everything
+   podman-compose down
+
+   # Stop and wipe the database
+   podman-compose down -v
+
+
+
+API_KEY="f8a93b4c1d2e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a"                                                                                                                                     │ │
+ # Create schema                                                                                                                                                                                                │ │
+ echo "=== Creating Invoice schema ==="                                                                                                                                                                         │ │
+ curl -s -X POST "http://localhost:8080/v1/schema/create?name=Invoice&tenant_id=demo" \                                                                                                                         │ │
+   -H "X-API-Key: $API_KEY" \                                                                                                                                                                                   │ │
+   -H "Content-Type: application/json" \                                                                                                                                                                        │ │
+   -d '{"vendor_name":"Name of the vendor or supplier","vendor_address":"Full address of the vendor","vendor_gstin":"GST number of the vendor","client_name":"Name of the client or                             │ │
+ buyer","invoice_number":"Invoice reference number","invoice_date":"Date the invoice was issued","due_date":"Payment due date","subtotal":"Subtotal before taxes","tax_amount":"Tax or GST                      │ │
+ amount","total_amount":"Final total amount payable","payment_terms":"Payment terms"}'                                                                                                                          │ │
+                                                                                                                                                                                                                │ │
+ # Upload invoice                                                                                                                                                                                               │ │
+ echo -e "\n\n=== Uploading sample invoice ==="                                                                                                                                                                 │ │
+ curl -s -X POST "http://localhost:8080/v1/upload?tenant_id=demo" \                                                                                                                                             │ │
+   -H "X-API-Key: $API_KEY" \                                                                                                                                                                                   │ │
+   -F "file=@/Users/suraj.waghule/suraj/syntropy/sample_invoice.txt"
